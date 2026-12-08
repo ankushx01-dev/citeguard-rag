@@ -14,10 +14,20 @@ FastAPI ── pypdf ── overlapping text chunks
     |                         |
     |                    Ollama embeddings
     |                         v
-    └── retrieval <──── ChromaDB (backend/chroma_db)
+    └── hybrid retrieval <──── ChromaDB (backend/chroma_db)
+              |                  + BM25 keyword search
+              └── merges top 15 candidates
               |
               └── Ollama chat (llama3.2:3b) ── cited answer
 ```
+
+### Hybrid search in simple terms
+
+When you ask a question, CiteGuard looks for matching PDF chunks in two ways:
+vector search finds chunks with a similar meaning, while BM25 looks for the same
+important words. It combines both ranked lists and returns up to 15 chunks, so
+an exact name or phrase can be found even when it is not phrased like the
+question.
 
 ## Requirements
 

@@ -13,7 +13,7 @@ from app.llm import answer_question
 from app.schemas import AskRequest, AskResponse
 from app.vectorstore import add_chunks, search
 
-load_dotenv(Path(__file__).resolve().parents[1] / ".env")
+load_dotenv(Path(__file__).resolve().parents[1] / ".env")#env
 
 UPLOAD_DIR = Path(__file__).resolve().parents[1] / "uploads"
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
@@ -45,10 +45,10 @@ async def upload(file: UploadFile = File(...)) -> dict[str, str | int]:
         if not content.startswith(b"%PDF-"):
             raise HTTPException(status_code=400, detail="The uploaded file is not a PDF.")
         pdf_path.write_bytes(content)
-        chunks = extract_chunks(pdf_path)
+        chunks = extract_chunks(pdf_path)#pdf procesing
         for chunk in chunks:
             chunk["filename"] = Path(file.filename).name
-        count = add_chunks(chunks)
+        count = add_chunks(chunks)#store in chromaDB
     except HTTPException:
         raise
     except PdfReadError as exc:
