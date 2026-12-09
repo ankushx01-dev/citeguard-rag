@@ -8,6 +8,7 @@ from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from pypdf.errors import PdfReadError
 
+from app.config import load_prompt_config
 from app.ingest import extract_chunks
 from app.llm import answer_question
 from app.schemas import AskRequest, AskResponse
@@ -67,14 +68,24 @@ def ask(request: AskRequest) -> AskResponse:
     question = request.question.strip()
     if not question:
         raise HTTPException(status_code=422, detail="Question must not be blank.")
+    config = load_prompt_config()
     try:
-        context = search(question)
+        context = search(
+            question,
+            limit=config["top_k"],
+            rerank_threshold=config["rerank_threshold"],
+        )
         if not context:
             return AskResponse(
-                answer="I could not find relevant information in the uploaded PDFs.",
+                answer=config["refusal_message"],
                 citations=[],
+                prompt_version=config["version"],
             )
         answer, citations = answer_question(question, context)
-        return AskResponse(answer=answer, citations=citations)
+        return AskResponse(
+            answer=answer,
+            citations=citations,
+            prompt_version=config["version"],
+        )
     except ollama.ResponseError as exc:
         raise HTTPException(status_code=502, detail=f"Ollama request failed: {exc}") from exc

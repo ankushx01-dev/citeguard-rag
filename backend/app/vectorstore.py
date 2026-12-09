@@ -50,7 +50,10 @@ def _tokenize(text: str) -> list[str]:
 
 
 def search(
-    question: str, limit: int = 5, candidate_limit: int = 15
+    question: str,
+    limit: int = 5,
+    candidate_limit: int = 15,
+    rerank_threshold: float | None = None,
 ) -> list[dict[str, Any]]:
     if limit <= 0 or candidate_limit <= 0:
         return []
@@ -111,4 +114,4 @@ def search(
 
     ranked_ids = sorted(rank_scores, key=rank_scores.__getitem__, reverse=True)
     candidates = [chunks[chunk_id] for chunk_id in ranked_ids[:candidate_count]]
-    return rerank(question, candidates, limit)
+    return rerank(question, candidates, limit, rerank_threshold)

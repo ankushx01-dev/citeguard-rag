@@ -24,7 +24,9 @@ class RerankerTests(unittest.TestCase):
         ]
 
         with patch.object(reranker, "_model", return_value=model):
-            results = reranker.rerank("question", candidates, limit=2)
+            results = reranker.rerank(
+                "question", candidates, limit=2, score_threshold=0.3
+            )
 
         self.assertEqual(results, [candidates[1], candidates[2]])
         self.assertEqual(
@@ -54,7 +56,9 @@ class RerankerTests(unittest.TestCase):
         ]
 
         with patch.object(reranker, "_model", return_value=model):
-            results = reranker.rerank("question", candidates)
+            results = reranker.rerank(
+                "question", candidates, score_threshold=0.3
+            )
 
         self.assertEqual(results, [candidates[2]])
 

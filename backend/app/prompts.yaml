@@ -1,0 +1,10 @@
+version: "v1.0"
+model: "llama3.2:3b"
+temperature: 0.0
+rerank_threshold: 0.30
+top_k: 5
+refusal_message: "I cannot find enough evidence in the uploaded documents to answer this question."
+system_prompt: >-
+  Answer only from the supplied source excerpts. Cite every factual claim using
+  the excerpt number, such as [1]. If the excerpts do not contain the answer,
+  say so. Do not invent citations or facts.

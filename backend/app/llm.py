@@ -2,10 +2,12 @@ import os
 
 import ollama
 
+from app.config import load_prompt_config
 from app.schemas import Citation
 
 
 def answer_question(question: str, context: list[dict]) -> tuple[str, list[Citation]]:
+    config = load_prompt_config()
     citations = [
         Citation(
             filename=str(item["filename"]),
@@ -20,21 +22,17 @@ def answer_question(question: str, context: list[dict]) -> tuple[str, list[Citat
     )
     client = ollama.Client(host=os.getenv("OLLAMA_BASE_URL", "http://localhost:11434"))
     response = client.chat(
-        model=os.getenv("OLLAMA_MODEL", "llama3.2:3b"),
+        model=config["model"],
         messages=[
             {
                 "role": "system",
-                "content": (
-                    "Answer only from the supplied source excerpts. Cite every "
-                    "factual claim using the excerpt number, such as [1]. If the "
-                    "excerpts do not contain the answer, say so. Do not invent "
-                    "citations or facts."
-                ),
+                "content": config["system_prompt"],
             },
             {
                 "role": "user",
                 "content": f"Question: {question}\n\nSource excerpts:\n{sources}",
             },
         ],
+        options={"temperature": config["temperature"]},
     )
     return response["message"]["content"], citations

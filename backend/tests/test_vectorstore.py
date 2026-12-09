@@ -53,13 +53,16 @@ class HybridSearchTests(unittest.TestCase):
                 side_effect=lambda *args: args[1][:args[2]],
             ) as rerank,
         ):
-            results = vectorstore.search("cobalt", limit=15)
+            results = vectorstore.search(
+                "cobalt", limit=15, rerank_threshold=0.3
+            )
 
         self.assertEqual(len(results), 15)
         rerank.assert_called_once()
         self.assertEqual(rerank.call_args.args[0], "cobalt")
         self.assertEqual(len(rerank.call_args.args[1]), 15)
         self.assertEqual(rerank.call_args.args[2], 15)
+        self.assertEqual(rerank.call_args.args[3], 0.3)
         self.assertEqual(client.collection_name, vectorstore.COLLECTION_NAME)
         self.assertEqual(collection.asserted_get_include, ["documents", "metadatas"])
         self.assertEqual(
