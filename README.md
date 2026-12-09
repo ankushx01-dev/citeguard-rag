@@ -16,7 +16,9 @@ FastAPI ── pypdf ── overlapping text chunks
     |                         v
     └── hybrid retrieval <──── ChromaDB (backend/chroma_db)
               |                  + BM25 keyword search
-              └── merges top 15 candidates
+              └── RRF merges up to 15 candidates
+                       |
+                  Cross-Encoder reranks, keeps the top 5
               |
               └── Ollama chat (llama3.2:3b) ── cited answer
 ```
@@ -25,9 +27,11 @@ FastAPI ── pypdf ── overlapping text chunks
 
 When you ask a question, CiteGuard looks for matching PDF chunks in two ways:
 vector search finds chunks with a similar meaning, while BM25 looks for the same
-important words. It combines both ranked lists and returns up to 15 chunks, so
-an exact name or phrase can be found even when it is not phrased like the
-question.
+important words. It combines both ranked lists and returns up to 15 candidates,
+so an exact name or phrase can be found even when it is not phrased like the
+question. A Cross-Encoder then compares the question and each candidate
+together, reorders them by relevance, and passes the top five to the answer
+model.
 
 ## Requirements
 
@@ -35,6 +39,7 @@ question.
 - [uv](https://docs.astral.sh/uv/)
 - Node.js 20.9+
 - [Ollama](https://ollama.com/) with `llama3.2:3b` and `nomic-embed-text`
+- The Cross-Encoder model is downloaded and cached automatically on first use
 
 Pull the local models before starting:
 
@@ -65,9 +70,11 @@ Open <http://localhost:3000>. Upload a PDF, then ask a question about its
 contents. The backend is available at <http://localhost:8000>; its health check
 is `GET /health`.
 
-The backend reads `OLLAMA_BASE_URL`, `OLLAMA_MODEL`, and `EMBED_MODEL` from the
-environment. The frontend reads `NEXT_PUBLIC_API_URL`. Local defaults are
-provided in the ignored `.env` and `.env.local` files.
+The backend reads `OLLAMA_BASE_URL`, `OLLAMA_MODEL`, `EMBED_MODEL`, and
+`RERANKER_MODEL` from the environment. The default reranker is
+`cross-encoder/ms-marco-MiniLM-L-6-v2`. The frontend reads
+`NEXT_PUBLIC_API_URL`. Local defaults are provided in the ignored `.env` and
+`.env.local` files.
 
 ## Benchmark results
 

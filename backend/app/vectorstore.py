@@ -8,6 +8,8 @@ import chromadb
 import ollama
 from rank_bm25 import BM25Okapi
 
+from app.reranker import rerank
+
 DATA_DIR = Path(__file__).resolve().parents[1] / "chroma_db"
 COLLECTION_NAME = "citeguard"
 
@@ -47,8 +49,10 @@ def _tokenize(text: str) -> list[str]:
     return re.findall(r"\w+", text.casefold())
 
 
-def search(question: str, limit: int = 15) -> list[dict[str, Any]]:
-    if limit <= 0:
+def search(
+    question: str, limit: int = 5, candidate_limit: int = 15
+) -> list[dict[str, Any]]:
+    if limit <= 0 or candidate_limit <= 0:
         return []
 
     collection = _client().get_or_create_collection(COLLECTION_NAME)
@@ -67,7 +71,7 @@ def search(question: str, limit: int = 15) -> list[dict[str, Any]]:
     if not chunks:
         return []
 
-    candidate_count = min(limit, len(chunks))
+    candidate_count = min(candidate_limit, len(chunks))
     vector_results = collection.query(
         query_embeddings=_embed([question]),
         n_results=candidate_count,
@@ -106,4 +110,5 @@ def search(question: str, limit: int = 15) -> list[dict[str, Any]]:
             )
 
     ranked_ids = sorted(rank_scores, key=rank_scores.__getitem__, reverse=True)
-    return [chunks[chunk_id] for chunk_id in ranked_ids[:candidate_count]]
+    candidates = [chunks[chunk_id] for chunk_id in ranked_ids[:candidate_count]]
+    return rerank(question, candidates, limit)

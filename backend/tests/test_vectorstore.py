@@ -47,10 +47,19 @@ class HybridSearchTests(unittest.TestCase):
         with (
             patch.object(vectorstore, "_client", return_value=client),
             patch.object(vectorstore, "_embed", return_value=[[0.0, 1.0]]),
+            patch.object(
+                vectorstore,
+                "rerank",
+                side_effect=lambda *args: args[1][:args[2]],
+            ) as rerank,
         ):
             results = vectorstore.search("cobalt", limit=15)
 
         self.assertEqual(len(results), 15)
+        rerank.assert_called_once()
+        self.assertEqual(rerank.call_args.args[0], "cobalt")
+        self.assertEqual(len(rerank.call_args.args[1]), 15)
+        self.assertEqual(rerank.call_args.args[2], 15)
         self.assertEqual(client.collection_name, vectorstore.COLLECTION_NAME)
         self.assertEqual(collection.asserted_get_include, ["documents", "metadatas"])
         self.assertEqual(
@@ -65,7 +74,28 @@ class HybridSearchTests(unittest.TestCase):
     def test_search_returns_empty_for_non_positive_limit(self) -> None:
         with patch.object(vectorstore, "_client") as client:
             self.assertEqual(vectorstore.search("anything", limit=0), [])
+            self.assertEqual(
+                vectorstore.search("anything", candidate_limit=0), []
+            )
         client.assert_not_called()
+
+    def test_search_reranks_candidates_before_returning_default_top_five(self) -> None:
+        collection = FakeCollection()
+        client = FakeClient(collection)
+        with (
+            patch.object(vectorstore, "_client", return_value=client),
+            patch.object(vectorstore, "_embed", return_value=[[0.0, 1.0]]),
+            patch.object(
+                vectorstore,
+                "rerank",
+                side_effect=lambda *args: args[1][:args[2]],
+            ) as rerank,
+        ):
+            results = vectorstore.search("cobalt")
+
+        self.assertEqual(len(results), 5)
+        self.assertEqual(len(rerank.call_args.args[1]), 15)
+        self.assertEqual(rerank.call_args.args[2], 5)
 
 
 if __name__ == "__main__":
