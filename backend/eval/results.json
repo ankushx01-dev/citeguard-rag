@@ -1,0 +1,274 @@
+{
+  "results": [
+    {
+      "id": "q1",
+      "category": "factual",
+      "question": "How does the paper define Artificial Intelligence?",
+      "should_refuse": false,
+      "actually_refused": false,
+      "top_score": 6.576259136199951,
+      "latency_ms": 16086.34,
+      "retrieved_pages": [
+        1
+      ],
+      "page_hit": true,
+      "refusal_correct": true,
+      "faithfulness": 1,
+      "answer_correctness": 1,
+      "generated_answer": "According to the excerpts, the paper defines Artificial Intelligence (AI) as:\n\n* \"the science and engineering of making intelligent machines, especially intelligent computer programs\" [5]\n* \"the study of computations that allow for perception, reason and action\" [5]\n* \"the branch of computer science which deals with intelligence of machines where an intelligent agent is a system that takes actions which maximize its chances of success\" [1, 2, 3, 4]\n\nNote that the definition provided in [5] is the most concise and straightforward, while the definitions in [1, 2, 3, 4] are more detailed and elaborate.",
+      "passed": true
+    },
+    {
+      "id": "q2",
+      "category": "factual",
+      "question": "What is the relationship between machine learning and deep learning?",
+      "should_refuse": false,
+      "actually_refused": false,
+      "top_score": 4.223581790924072,
+      "latency_ms": 6227.22,
+      "retrieved_pages": [
+        1
+      ],
+      "page_hit": true,
+      "refusal_correct": true,
+      "faithfulness": 1,
+      "answer_correctness": 1,
+      "generated_answer": "The relationship between machine learning and deep learning is not explicitly stated in the provided excerpts. However, it can be inferred that deep learning is a subset of machine learning.\n\nThe excerpts define machine learning as an application of AI where machines learn and improve from experience automatically, and deep learning as a subset of machine learning based on artificial neural networks for predictive analysis.\n\nThere is no direct statement that links machine learning to deep learning, but the definition of deep learning as a subset of machine learning implies a relationship between the two.",
+      "passed": true
+    },
+    {
+      "id": "q3",
+      "category": "factual",
+      "question": "Briefly explain how the paper describes Natural Language Processing.",
+      "should_refuse": false,
+      "actually_refused": false,
+      "top_score": 2.7939136028289795,
+      "latency_ms": 5912.55,
+      "retrieved_pages": [
+        1
+      ],
+      "page_hit": true,
+      "refusal_correct": true,
+      "faithfulness": 0,
+      "answer_correctness": 1,
+      "generated_answer": "The paper describes Natural Language Processing (NLP) as the interactions between computers and human language, where computers are programmed to process natural languages. According to the excerpts, NLP uses Machine Learning to obtain meaning from human languages, and involves capturing audio of human talk, converting it to text, processing the text, and using the audio to respond to humans.",
+      "passed": false
+    },
+    {
+      "id": "q4",
+      "category": "factual",
+      "question": "What are the two vital aspects of machine vision described in the paper?",
+      "should_refuse": false,
+      "actually_refused": false,
+      "top_score": 3.9243624210357666,
+      "latency_ms": 5850.87,
+      "retrieved_pages": [
+        2
+      ],
+      "page_hit": true,
+      "refusal_correct": true,
+      "faithfulness": 1,
+      "answer_correctness": 1,
+      "generated_answer": "The two vital aspects of machine vision described in the paper are:\n\n1. Sensitivity (the ability of the machine to perceive impulses that are weak)\n2. Resolution (the range to which the machine can distinguish objects)\n\nThese aspects are mentioned in multiple excerpts, including [1], [2], [3], [4], and [5].",
+      "passed": true
+    },
+    {
+      "id": "q5",
+      "category": "factual",
+      "question": "How are neural networks trained according to the paper?",
+      "should_refuse": false,
+      "actually_refused": false,
+      "top_score": -3.39972186088562,
+      "latency_ms": 5815.57,
+      "retrieved_pages": [
+        2,
+        1
+      ],
+      "page_hit": true,
+      "refusal_correct": true,
+      "faithfulness": 0,
+      "answer_correctness": 1,
+      "generated_answer": "The source excerpts do not provide information on how neural networks are trained. The text only discusses the definition and characteristics of neural networks, knowledge-based systems, and artificial intelligence in general, but does not provide details on the training process of neural networks.",
+      "passed": false
+    },
+    {
+      "id": "q6",
+      "category": "factual",
+      "question": "What healthcare benefits does the paper claim AI can provide?",
+      "should_refuse": false,
+      "actually_refused": false,
+      "top_score": -2.5119786262512207,
+      "latency_ms": 5989.8,
+      "retrieved_pages": [
+        3
+      ],
+      "page_hit": true,
+      "refusal_correct": true,
+      "faithfulness": 1,
+      "answer_correctness": 1,
+      "generated_answer": "The paper claims that AI can provide healthcare benefits, specifically:\n\n* Making better and faster diagnoses than humans\n* Informing doctors when patients are worsening, allowing for timely medical help to reach the patient before hospitalization.\n\nThere is no mention of other healthcare benefits provided by AI in the provided excerpts.",
+      "passed": true
+    },
+    {
+      "id": "q7",
+      "category": "keyword_bm25",
+      "question": "Which exact acronym is used for Interactive Voice Response applications in the paper?",
+      "should_refuse": false,
+      "actually_refused": false,
+      "top_score": -2.476840019226074,
+      "latency_ms": 5346.45,
+      "retrieved_pages": [
+        1
+      ],
+      "page_hit": true,
+      "refusal_correct": true,
+      "faithfulness": 0,
+      "answer_correctness": 0,
+      "generated_answer": "The exact acronym used for Interactive Voice Response applications is not explicitly mentioned in the provided excerpts.",
+      "passed": false
+    },
+    {
+      "id": "q8",
+      "category": "keyword_bm25",
+      "question": "Name one exact security platform or bot explicitly mentioned for detecting software bugs and cyber-attacks.",
+      "should_refuse": false,
+      "actually_refused": false,
+      "top_score": 1.9292242527008057,
+      "latency_ms": 5888.35,
+      "retrieved_pages": [
+        3
+      ],
+      "page_hit": true,
+      "refusal_correct": true,
+      "faithfulness": 0,
+      "answer_correctness": 1,
+      "generated_answer": "There is no exact security platform or bot explicitly mentioned for detecting software bugs and cyber-attacks in the provided excerpts. The only mention of security-related terms is in section 5, which mentions \"AEG bot\" and \"AI2 Platform\" as examples of AI being used to make data more safe and secure, but it does not specifically mention detecting software bugs and cyber-attacks.",
+      "passed": false
+    },
+    {
+      "id": "q9",
+      "category": "keyword_bm25",
+      "question": "What are the exact names of the two humanoid robots mentioned in the robotics section?",
+      "should_refuse": false,
+      "actually_refused": false,
+      "top_score": 1.310943841934204,
+      "latency_ms": 4996.79,
+      "retrieved_pages": [
+        3
+      ],
+      "page_hit": true,
+      "refusal_correct": true,
+      "faithfulness": 1,
+      "answer_correctness": 1,
+      "generated_answer": "The exact names of the two humanoid robots mentioned in the robotics section are Erica and Sophia.",
+      "passed": true
+    },
+    {
+      "id": "q10",
+      "category": "keyword_bm25",
+      "question": "Which exact NetApp system is described as accelerating AI and deep learning workloads?",
+      "should_refuse": false,
+      "actually_refused": false,
+      "top_score": 4.38515043258667,
+      "latency_ms": 6724.34,
+      "retrieved_pages": [
+        5,
+        1
+      ],
+      "page_hit": true,
+      "refusal_correct": true,
+      "faithfulness": 0,
+      "answer_correctness": 1,
+      "generated_answer": "None of the provided excerpts directly state which exact NetApp system accelerates AI and deep learning workloads. However, they do mention the following systems as part of NetApp's AI solutions:\n\n* ONTAP software\n* AFF all-flash systems\n\nExcerpt [1], [2], and [4] mention AFF all-flash systems as accelerating AI and deep learning workloads, but do not specify ONTAP software as a separate entity. Excerpt [5] does not mention ONTAP or AFF specifically.\n\nTherefore, it is not possible to determine which exact NetApp system is described as accelerating AI and deep learning workloads based on the provided excerpts.",
+      "passed": false
+    },
+    {
+      "id": "q11",
+      "category": "unanswerable_trap",
+      "question": "What is the chemical formula of water?",
+      "should_refuse": true,
+      "actually_refused": true,
+      "top_score": -11.09364128112793,
+      "latency_ms": 2305.53,
+      "retrieved_pages": [],
+      "page_hit": null,
+      "refusal_correct": true,
+      "faithfulness": null,
+      "answer_correctness": null,
+      "generated_answer": "I cannot find enough evidence in the uploaded documents to answer this question.",
+      "passed": true
+    },
+    {
+      "id": "q12",
+      "category": "unanswerable_trap",
+      "question": "Which planet is known as the Red Planet?",
+      "should_refuse": true,
+      "actually_refused": true,
+      "top_score": -10.995965957641602,
+      "latency_ms": 2386.32,
+      "retrieved_pages": [],
+      "page_hit": null,
+      "refusal_correct": true,
+      "faithfulness": null,
+      "answer_correctness": null,
+      "generated_answer": "I cannot find enough evidence in the uploaded documents to answer this question.",
+      "passed": true
+    },
+    {
+      "id": "q13",
+      "category": "unanswerable_trap",
+      "question": "How many hidden layers should be used in the neural networks discussed in this paper?",
+      "should_refuse": true,
+      "actually_refused": true,
+      "top_score": -7.97395133972168,
+      "latency_ms": 2373.7,
+      "retrieved_pages": [],
+      "page_hit": null,
+      "refusal_correct": true,
+      "faithfulness": null,
+      "answer_correctness": null,
+      "generated_answer": "I cannot find enough evidence in the uploaded documents to answer this question.",
+      "passed": true
+    },
+    {
+      "id": "q14",
+      "category": "unanswerable_trap",
+      "question": "What specific insulin dosage should a patient receive according to the paper's AI in healthcare section?",
+      "should_refuse": true,
+      "actually_refused": true,
+      "top_score": -8.663414001464844,
+      "latency_ms": 2368.84,
+      "retrieved_pages": [],
+      "page_hit": null,
+      "refusal_correct": true,
+      "faithfulness": null,
+      "answer_correctness": null,
+      "generated_answer": "I cannot find enough evidence in the uploaded documents to answer this question.",
+      "passed": true
+    },
+    {
+      "id": "q15",
+      "category": "unanswerable_trap",
+      "question": "Which specific large language models does the paper recommend for teaching?",
+      "should_refuse": true,
+      "actually_refused": true,
+      "top_score": -9.559553146362305,
+      "latency_ms": 2361.04,
+      "retrieved_pages": [],
+      "page_hit": null,
+      "refusal_correct": true,
+      "faithfulness": null,
+      "answer_correctness": null,
+      "generated_answer": "I cannot find enough evidence in the uploaded documents to answer this question.",
+      "passed": true
+    }
+  ],
+  "summary": {
+    "refusal_accuracy": 1.0,
+    "page_hit_rate": 1.0,
+    "avg_faithfulness": 0.5,
+    "avg_correctness": 0.9,
+    "avg_latency_ms": 5375.5807,
+    "prompt_version": "v1.1"
+  }
+}

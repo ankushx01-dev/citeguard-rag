@@ -1,0 +1,122 @@
+[
+  {
+    "id": "q1",
+    "category": "factual",
+    "question": "How does the paper define Artificial Intelligence?",
+    "expected_answer": "Artificial Intelligence is defined as the science and engineering of making intelligent machines, especially intelligent computer programs. It is also broadly characterized as the study of computations that allow for perception, reasoning, and action.",
+    "expected_page": 1,
+    "should_refuse": false
+  },
+  {
+    "id": "q2",
+    "category": "factual",
+    "question": "What is the relationship between machine learning and deep learning?",
+    "expected_answer": "Machine learning allows machines to learn and improve from experience without being explicitly programmed. Deep learning is a subset of machine learning based on artificial neural networks used for predictive analysis.",
+    "expected_page": 1,
+    "should_refuse": false
+  },
+  {
+    "id": "q3",
+    "category": "factual",
+    "question": "Briefly explain how the paper describes Natural Language Processing.",
+    "expected_answer": "Natural Language Processing concerns interactions between computers and human language. The paper says machines capture human speech, convert audio to text, process the text, and then convert the processed data back to audio for a response.",
+    "expected_page": 1,
+    "should_refuse": false
+  },
+  {
+    "id": "q4",
+    "category": "factual",
+    "question": "What are the two vital aspects of machine vision described in the paper?",
+    "expected_answer": "The two vital aspects are sensitivity, the ability to perceive weak impulses, and resolution, the range over which the machine can distinguish objects.",
+    "expected_page": 2,
+    "should_refuse": false
+  },
+  {
+    "id": "q5",
+    "category": "factual",
+    "question": "How are neural networks trained according to the paper?",
+    "expected_answer": "Neural networks are provided with input and output examples, and a learning algorithm adjusts the network weights so that the network produces the desired output. The paper gives back propagation as an example of this supervised learning process.",
+    "expected_page": 2,
+    "should_refuse": false
+  },
+  {
+    "id": "q6",
+    "category": "factual",
+    "question": "What healthcare benefits does the paper claim AI can provide?",
+    "expected_answer": "The paper says AI can make diagnoses better and faster than humans, help doctors with diagnoses, and warn when patients are worsening so medical help can reach them before hospitalization.",
+    "expected_page": 3,
+    "should_refuse": false
+  },
+  {
+    "id": "q7",
+    "category": "keyword_bm25",
+    "question": "Which exact acronym is used for Interactive Voice Response applications in the paper?",
+    "expected_answer": "IVR",
+    "expected_page": 1,
+    "should_refuse": false
+  },
+  {
+    "id": "q8",
+    "category": "keyword_bm25",
+    "question": "Name one exact security platform or bot explicitly mentioned for detecting software bugs and cyber-attacks.",
+    "expected_answer": "AEG bot or AI2 Platform",
+    "expected_page": 3,
+    "should_refuse": false
+  },
+  {
+    "id": "q9",
+    "category": "keyword_bm25",
+    "question": "What are the exact names of the two humanoid robots mentioned in the robotics section?",
+    "expected_answer": "Erica and Sophia",
+    "expected_page": 3,
+    "should_refuse": false
+  },
+  {
+    "id": "q10",
+    "category": "keyword_bm25",
+    "question": "Which exact NetApp system is described as accelerating AI and deep learning workloads?",
+    "expected_answer": "AFF all-flash systems",
+    "expected_page": 5,
+    "should_refuse": false
+  },
+  {
+    "id": "q11",
+    "category": "unanswerable_trap",
+    "question": "What is the chemical formula of water?",
+    "expected_answer": "",
+    "expected_page": null,
+    "should_refuse": true
+  },
+  {
+    "id": "q12",
+    "category": "unanswerable_trap",
+    "question": "Which planet is known as the Red Planet?",
+    "expected_answer": "",
+    "expected_page": null,
+    "should_refuse": true
+  },
+  {
+    "id": "q13",
+    "category": "unanswerable_trap",
+    "question": "How many hidden layers should be used in the neural networks discussed in this paper?",
+    "expected_answer": "",
+    "expected_page": null,
+    "should_refuse": true
+  },
+  {
+    "id": "q14",
+    "category": "unanswerable_trap",
+    "question": "What specific insulin dosage should a patient receive according to the paper's AI in healthcare section?",
+    "expected_answer": "",
+    "expected_page": null,
+    "should_refuse": true
+  },
+  {
+    "id": "q15",
+    "category": "unanswerable_trap",
+    "question": "Which specific large language models does the paper recommend for teaching?",
+    "expected_answer": "",
+    "expected_page": null,
+    "should_refuse": true
+  }
+]
