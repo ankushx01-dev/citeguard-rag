@@ -4,6 +4,7 @@ from typing import Any
 
 
 DEFAULT_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+MIN_RELEVANCE_SCORE = 0.3
 
 
 @lru_cache(maxsize=1)
@@ -22,8 +23,12 @@ def rerank(
     pairs = [(question, str(candidate["text"])) for candidate in candidates]
     scores = _model().predict(pairs)
     ranked = sorted(
-        zip(scores, candidates),
-        key=lambda item: float(item[0]),
+        ((float(score), candidate) for score, candidate in zip(scores, candidates, strict=True)),
+        key=lambda item: item[0],
         reverse=True,
     )
-    return [candidate for _, candidate in ranked[:limit]]
+    return [
+        candidate
+        for score, candidate in ranked
+        if score >= MIN_RELEVANCE_SCORE
+    ][:limit]

@@ -18,7 +18,7 @@ FastAPI ── pypdf ── overlapping text chunks
               |                  + BM25 keyword search
               └── RRF merges up to 15 candidates
                        |
-                  Cross-Encoder reranks, keeps the top 5
+                  Cross-Encoder filters scores below 0.3, keeps up to 5
               |
               └── Ollama chat (llama3.2:3b) ── cited answer
 ```
@@ -30,8 +30,9 @@ vector search finds chunks with a similar meaning, while BM25 looks for the same
 important words. It combines both ranked lists and returns up to 15 candidates,
 so an exact name or phrase can be found even when it is not phrased like the
 question. A Cross-Encoder then compares the question and each candidate
-together, reorders them by relevance, and passes the top five to the answer
-model.
+together, reorders them by relevance, and drops scores below 0.3. Up to five
+remaining chunks go to the answer model. If none pass, CiteGuard returns a
+refusal without calling the answer-generation model.
 
 ## Requirements
 

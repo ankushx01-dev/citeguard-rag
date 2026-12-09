@@ -5,12 +5,13 @@ from app import reranker
 
 
 class FakeCrossEncoder:
-    def __init__(self) -> None:
+    def __init__(self, scores: list[float] | None = None) -> None:
         self.pairs: list[tuple[str, str]] = []
+        self.scores = scores if scores is not None else [0.1, 0.9, 0.5]
 
     def predict(self, pairs: list[tuple[str, str]]) -> list[float]:
         self.pairs = pairs
-        return [0.1, 0.9, 0.5]
+        return self.scores
 
 
 class RerankerTests(unittest.TestCase):
@@ -43,6 +44,19 @@ class RerankerTests(unittest.TestCase):
                 [],
             )
         model.assert_not_called()
+
+    def test_rerank_filters_scores_below_threshold_including_boundary(self) -> None:
+        model = FakeCrossEncoder(scores=[0.1, 0.29, 0.3])
+        candidates = [
+            {"text": "low"},
+            {"text": "below boundary"},
+            {"text": "at boundary"},
+        ]
+
+        with patch.object(reranker, "_model", return_value=model):
+            results = reranker.rerank("question", candidates)
+
+        self.assertEqual(results, [candidates[2]])
 
 
 if __name__ == "__main__":
