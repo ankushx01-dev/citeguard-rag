@@ -38,6 +38,12 @@ The versioned prompt settings live in
 [`backend/app/prompts.yaml`](backend/app/prompts.yaml), including the model,
 temperature, reranker threshold, top-k, refusal text, and system prompt.
 
+## Demo Screenshots
+
+| Grounded answer with expandable page-level citations | Hard refusal guardrail blocking “Capital Of India” |
+|---|---|
+| ![Grounded answer with expandable page-level citations](img/ans.png) | ![Hard refusal guardrail blocking the out-of-scope question Capital Of India](img/refuse.png) |
+
 ## Evaluation & Benchmarks
 
 The following results compare two prompt configurations on the golden
