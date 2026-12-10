@@ -13,7 +13,7 @@ class AskRefusalTests(unittest.TestCase):
         ):
             response = main.ask(AskRequest(question="What is the capital of India?"))
             search.assert_called_once_with(
-                "What is the capital of India?", limit=5, rerank_threshold=0.3
+                "What is the capital of India?", limit=5, rerank_threshold=-5.0
             )
             answer_question.assert_not_called()
 
@@ -22,7 +22,7 @@ class AskRefusalTests(unittest.TestCase):
             "I cannot find enough evidence in the uploaded documents to answer this question.",
         )
         self.assertEqual(response.citations, [])
-        self.assertEqual(response.prompt_version, "v1.0")
+        self.assertEqual(response.prompt_version, "v1.1")
 
     def test_normal_answer_includes_prompt_version(self) -> None:
         with (
@@ -32,7 +32,7 @@ class AskRefusalTests(unittest.TestCase):
             response = main.ask(AskRequest(question="Question?"))
 
         self.assertEqual(response.answer, "answer")
-        self.assertEqual(response.prompt_version, "v1.0")
+        self.assertEqual(response.prompt_version, "v1.1")
 
 
 if __name__ == "__main__":
